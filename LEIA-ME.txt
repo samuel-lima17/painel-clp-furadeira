@@ -1,0 +1,30 @@
+MONITORAMENTO DA PLANTA (Python 3.8.10 + pylogix)
+
+COMO RODAR
+  python app.py                      abre a tela (IP padrao 192.168.0.10, slot 0)
+  python app.py --ip 192.168.0.XX --slot 0
+  python app.py --simulado           treina sem o CLP
+
+  Nao precisa instalar nada: a pasta pylogix ja esta junto do app.
+  Precisa so do Python 3.8.10 com Tkinter (vem no instalador padrao).
+
+TAGS QUE PRECISAM EXISTIR NO RSLOGIX (Controller Tags, escopo do controlador)
+  CMD_LIGA    BOOL   (pulso: inicia UM ciclo; o CLP zera sozinho)
+  CMD_PARADA  BOOL   (parada imediata; o CLP zera sozinho)
+  CMD_ZERA    BOOL   (zera o contador; o CLP zera sozinho)
+  PECAS       DINT   (quantidade de pecas armazenadas)
+  POSICAO     DINT   (proxima posicao do armazenamento: 1, 2 ou 3)
+  ETAPA       DINT   (etapa atual da sequencia, 0 a 43)
+
+BOTOES
+  LIGAR               inicia UM ciclo; ao terminar, a planta para e so recomeca
+                      quando LIGAR for apertado de novo (ou o botao B7)
+  DESLIGAR            parada imediata: desliga todas as saidas e volta para a etapa 0
+  ZERAR CONTADOR      PECAS = 0
+
+A peca e contada na etapa 41 (quando e solta na posicao de armazenamento).
+
+SE NAO CONECTAR
+  - Confirme o IP do CLP e se o PC esta na mesma rede.
+  - Confirme o slot do processador (normalmente 0).
+  - Confirme que as tags acima existem no escopo do controlador.
