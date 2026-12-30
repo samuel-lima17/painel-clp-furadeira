@@ -212,7 +212,7 @@ class ClienteCLP(object):
         if self.simulado:
             return CLPSimulado()
         if PLC is None:
-            raise ErroCLP("pylogix não encontrado (a pasta 'pylogix' precisa estar junto do app)")
+            raise ErroCLP("pylogix não encontrado (rode: pip install -r requirements.txt)")
         comm = PLC()
         comm.IPAddress = self.ip
         comm.ProcessorSlot = self.slot

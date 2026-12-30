@@ -5,7 +5,7 @@ COMO RODAR
   python app.py --ip 192.168.0.XX --slot 0
   python app.py --simulado           treina sem o CLP
 
-  Nao precisa instalar nada: a pasta pylogix ja esta junto do app.
+  Antes, instale a biblioteca: pip install -r requirements.txt
   Precisa so do Python 3.8.10 com Tkinter (vem no instalador padrao).
 
 TAGS QUE PRECISAM EXISTIR NO RSLOGIX (Controller Tags, escopo do controlador)
